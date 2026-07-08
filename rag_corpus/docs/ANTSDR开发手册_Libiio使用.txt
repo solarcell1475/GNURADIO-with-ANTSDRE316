@@ -1,0 +1,118 @@
+Source: ANTSDR开发手册-Libiio使用.pdf
+
+Libiio c/c++篇
+1 / 12
+Libiio c/c++使用例子
+Rev.1.0
+
+Libiio c/c++篇
+2 / 12
+1.版本记录
+版本 时间 描述
+Rev. 1.0 2022.11.8 第一版发布
+Libiio c/c++篇
+3 / 12
+2.免责声明：
+产品中所提供的程序源代码、软件、资料文档等，微相科技不提供任何类
+型的担保；不论是明确的，还是隐含的，包括但不限于合适特定用途的保证，
+全部的风险，由使用者来承担。
+Libiio c/c++篇
+4 / 12
+前 言
+Libiio 是由 Analog Devices 开发的一个库，用于简化与 Linux 工业 I/O（IIO）
+设备接口的软件开发。该库抽象了硬件的低级细节，并提供了一个简单而完整
+的编程接口，可用于高级项目。
+这里，我们通过编译 Libiio 提供的一个例子，分别将其运行在主机上和嵌入式
+平台上。该例子是通过 c/c++接口来配置射频端，并填充获取发送接收 IQ 数
+据流。该文档适合有编程基础的人观看，涉及到的内容有 c/c++，交叉编译等。
+本章所介绍内容均运行在 Linux 平台下（Ubuntu）。
+Libiio c/c++篇
+5 / 12
+第 1 章 环境配置
+1.1 libiio 库下载安装
+官方将 libiio 库的源码放在 github 仓库上，这里我们通过编译源码的方式来
+安装 libiio 库。
+1.1.1 依赖安装
+在 ubuntu 下运行以下命令：
+sudo apt-get install libxml2 libxml2-dev bison flex libcdk5-dev cmake
+sudo apt-get install libaio-dev libusb-1.0-0-dev libserialport-dev libxml2-
+dev libavahi-client-dev doxygen graphviz
+1.1.2 下载编译安装 libiio
+在 ubuntu 下运行以下命令：
+git clone https://github.com/pcercuei/libini.git
+cd libini
+mkdir build && cd build && cmake ../ && make && sudo make install
+git clone https://github.com/analogdevicesinc/libiio.git
+mkdir build && cd build && cmake ../ && make && sudo make install
+1.2 libiio 测试
+依次执行上述步骤后，用户可以通过 iio 命令来测试是否安装成功。
+首先给 antsdr 系列板子上电，并确保运行固件为 iio 系列固件。
+Libiio c/c++篇
+6 / 12
+在主机上控制台运行以下命令：
+iio_info -u “ip:192.168.1.10”
+显示如下图：（截图不全）
+图 1-1
+上图说明已在主机上成功安装 libiio 库并与设备连接。
+Libiio c/c++篇
+7 / 12
+第 2 章 运行例子编译运行
+2.1 源码
+Microphase 已经为用户提供了源码，这里我们需要编译 ad9361-iiostream.c
+文件并运行。首先新建一个文件夹（libiio_example），并在该文件夹下新建名
+为 arm 和 host 的文件夹。将 ad9361-iiostream.c 文件拷贝到上述文件夹下，
+如图：
+图 2-1
+2.2 添加 CMakeLists 文件
+接下来需要提供 Cmakeists 文件，这里 Microphase 为用户已经写好，用于
+需要将其分别放在不同的文件夹目录下，如图（host 和 arm 的 Cmakelist 并
+不相同）：
+Libiio c/c++篇
+8 / 12
+图 2-2
+图 2-3
+2.3 编译运行
+2.3.1 host 主机
+在 host 目录下运行以下命令：
+mkdir build && cd build
+cmake ..
+make
+接下来可以在 build 文件夹下看见可执行文件如图：
+Libiio c/c++篇
+9 / 12
+图 2-4
+运行命令./ad9361-iiostream 即可看见以下结果如图：
+2.3.2 arm 主机
+由于在主机上编译 arm，因此这里涉及到了交叉编译的知识，这里我们需要
+arm 编译工具，笔者使用了 Xilinx SDK 带的 32 位编译工具。同时，我们还需
+Libiio c/c++篇
+10 / 12
+要编译 antsdr 固件的源码，关于固件源码的编译方法需要用户更具以下文档自
+行操作。编译固件的时候要注意用户使用的设备（E310 或 E200）。
+编译完固件后，修改 arm 目录下的 cmakelist，如图：
+图 2-5
+第 4 第 5 行设置编译工具链路径，以及第 18 行设置固件编译目录如图：
+图 2-6
+设置完成后在 arm 目录运行以下命令：
+mkdir build && cd build
+cmake ..
+make
+编译完成后，我们可以查看可执行文件信息：
+运行命令：file ad9361-iiostream，结果如图：
+图 2-7
+发现是 32 位可执行文件，编译成功。
+使 用 scp 命 令 将 其 发 送 到 板 子 上 运 行 ， scp ad9361-iiostream
+root@192.168.1.10:~
+接下来通过串口进入板子系统可以看见以后文件：
+Libiio c/c++篇
+11 / 12
+图 2-8
+运行命令：
+./ad9361-iiostream
+结果如图（截图不全）：
+图 2-9
+Libiio c/c++篇
+12 / 12
+2.4 总结
+以上文档重点讲述了如何编译 libiio 接口程序并运行在主机和 arm 上，关于
+libiio api 接口需要读者自行查询 api 文档。

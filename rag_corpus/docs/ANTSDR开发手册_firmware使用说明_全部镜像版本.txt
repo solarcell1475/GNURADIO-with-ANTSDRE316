@@ -1,0 +1,386 @@
+Source: ANTSDR开发手册-firmware使用说明-全部镜像版本.pdf
+
+Firmware 使用说明  
+ 
+ 1 / 24 
+ 
+ 
+ 
+ANTSDR 开发手册 
+Firmware 使用说明 
+Rev. 1.0 
+ 
+ 
+ 
+ 
+ 
+  
+
+Firmware 使用说明  
+ 
+ 2 / 24 
+ 
+1. 版本记录 
+版本 时间 描述 
+Rev. 1.0 2021.8.18 第一版发布 
+   
+ 
+ 
+ 
+  
+  
+Firmware 使用说明  
+ 
+ 3 / 24 
+2. 版权声明：  
+XME/IME/SDR 系列核心模块、 评估板及其相关知识产权由微相科技有限公司
+所有。  
+本文档由微相科技有限公司版权所有，并保留一切权利。在未经微相公司书
+面许可的情况下， 不得以任何方式或形式来修改、 分发或复制本文档的任何部分。 
+3. 免责声明： 
+产品中所提供的程序源代码、软件、资料文档等，微相科技不提供任何类型
+的担保；不论是明确的，还是隐含的，包括但不限于合适特定用途的保证，全部
+的风险，由使用者来承担。  
+  
+Firmware 使用说明  
+ 
+ 4 / 24 
+前     言 
+ANTSDR E310 是微相科技（上海）有限公司开发的一款软件无线电设备，用
+户使用该产品能够快速地进行无线信号处理的开发。本手册将会介绍ANTSDR 可
+以使用的固件和镜像， 帮助用户了解ANTSDR E310 上运行的固件的情况。ANTSDR
+支持 PlutoSDR 固件和 ADI 官方评估版固件，除此之外，微相科技也移植了开源
+项目 openwifi 的固件。在本手册中，将会向用户介绍，如何来使用这些固件。 
+  
+Firmware 使用说明  
+ 
+ 5 / 24 
+第1章  ANTSDR DFU image 
+1.1 DFU 简介 
+DFU(USB Device Firmware Upgrade)USB 设备固件升级，是一种 USB 设备类规
+范，这种方式指定了一种独立于供应商和设备的通过 USB 更新固件的方法。在
+ANTSDR 的运行 Pluto SDR DFU image 的时候，usb 更新工具作为操作系统的一部
+分，可以将固件下载的 ANTSDR 当中。在固件升级期间，ANTSDR 不再作为 SDR
+设备，而实一个 Flash 下载器。通过 DFU 能够更新 ANTSDR 上的 Flash 中存储的
+文件，从而实现设备的升级。 
+在 ANTSDR 上有一个容量为 32MB 的 QPSI Flash ,在该 Flash 当中存储有
+ANTSDR 的基本的固件，该固件是参考PlutoSDR 官方固件所移植的固件。用户若
+想要更改 ANTSDR 的固件， 可以参考微相科技在Github 上关于 ANTSDR 固件的源
+码。Github 仓库地址如下： 
+https://github.com/MicroPhase/antsdr-fw-patch 
+1.2 通过 DFU 更新 Flash 当中固件 
+想要更新 Flash 当中的固件，在上电之前，需要将拨码开关指向 qspi 模式。 
+ 
+图 1-1 调整跳线帽至 QSPI Flash 启动 
+然后依次连接号 USB 串口，USB OTG，准备就绪可以连接电源。在上电的同
+时， 需要按下ANTSDR 上的 DFU 按钮， 进入DFU 模式， 进入DFU 模式后，ANTSDR
+的状态指示灯会保持在常亮状态， 与此同时串口中断当中也会提示当前进入DFU
+模式，有关串口终端的使用可以参考开箱检测的内容。 
+
+Firmware 使用说明  
+ 
+ 6 / 24 
+ 
+图 1-2 进入 DFU 模式 
+ 
+图 1-3 串口终端提示进入 DFU 模式 
+进入 DFU 模式之后，就可以到Linux 环境下，使用命令行来更新设备的固件
+了。 
+进行 DFU 升级的时候，需要使用到如下三个文件，如图 1-4 所示。 
+ 
+图 1-4 DFU 会使用到的文件 
+此时用户在 Linux 终端中输入 lsusb 可以看到一个 ADI 的设备。 
+
+Firmware 使用说明  
+ 
+ 7 / 24 
+ 
+图 1-5 USB OTG 设备 
+这个设备就是由 ANTSDR 上 USB OTG 设备到的设备，通过该设备能够实现
+DFU 的固件的下载。 
+进入到 DFU 所需要的文件的文件夹依次执行如下命令 
+sudo dfu-util -a firmware.dfu -D ./e310v2.dfu 
+sudo dfu-util -a boot.dfu -D ./boot.dfu 
+sudo dfu-util -a uboot-env.dfu -D ./uboot-env.dfu 
+固件的下载可能会持续几分钟，等到全部固件下载完毕之后，用户可以给
+ANTSDR 进行重新上电，就能够完成固件的升级了。 
+ 
+图 1-6 
+ 
+
+Firmware 使用说明  
+ 
+ 8 / 24 
+  
+Firmware 使用说明  
+ 
+ 9 / 24 
+第2章  ANTSDR SD image 
+ANTSDR 支持从 SD 卡启动的方式，用户可以将镜像文件放在SD 卡当中，然
+后将 SD 卡插入到 ANTSDR 的 SD 卡插槽中，设置拨码开关到 SD 启动模式。关于
+SD 卡启动的设置，可以参考开箱检测的内容。注意的是，ANTSDR E310V2sd 卡固
+件有两个，一个是 pluto 固件，一个是 uhd 固件，默认出厂的是 uhd 固件。 
+ANTSDR 的 SD 卡启动镜像文件如下图所示： 
+ 
+图 2-1 
+用户只需要使用一个 SD 卡，并将其格式化为 FAT32 格式，然后将需要的固
+件文件拷贝到 SD 卡当中，注意不要将不同的固件拷贝到一个sd 卡。注意下图是
+qspi，需要拨动 sd 卡。 
+ 
+图 2-2 
+  
+
+Firmware 使用说明  
+ 
+ 10 / 24 
+第3章  ANTSDR FMCOMMS2/3/4 image 
+3.1 FMCOMMS2/3/4 简介 
+FMCOMMS2/3/4 是由 ADI 官方出品的 AD9361/AD9364 评估版。与这些评估
+版配合的FPGA 硬件平台常用的有Xilinx 官方的ZedBoard,ZC702,ZC706,ZCU102 等
+等。 
+ 
+图 3-1 FMCOMMS 评估版 
+ADI 官方有维护基于 Xilinx 官方的评估版和 ADI 官方的 AD936X 评估版的操
+作系统。微相科技在ADI 所提供的镜像文件的基础上，成功地将ADI 官方的镜像
+文件移植到 ANTSDR 上，这样在ANTSDR 上就能够运行 FMCOMMS 的固件了。 
+移植了 FMCOMMS 固件之后的 ANTSDR 可以运行在 2R2T 模式下，在 GNU 
+Radio 当中，可以直接使用 FMCOMMS 模块访问到 ANTSDR。 
+3.2 烧录 FMCOMMS 固件 
+在微相科技提供的文件当中有一个 FMCOMMS 的固件，如图 3-2 所示，该
+固件可以在 ADI 的网站上进行下载，网址链接如下： 
+https://wiki.analog.com/resources/tools-software/linux-software/zynq_images 
+用户将其解压出来之后，可以使用镜像烧录工具将其烧录到 SD 卡当中。 
+
+Firmware 使用说明  
+ 
+ 11 / 24 
+ 
+图 3-2 FMCOMMS 固件 
+首先需要准备一张容量大于 8GB 的 SD 卡，并将其格式化为 FAT32 格式，
+FMCOOMS2/3/4 的固件的大小为 7GB 左右，用户选中使用的SD 卡的容量应该大
+于固件的大小。 
+3.3 Windows 下镜像烧录 
+在提供的资料当中， 有一个用于烧录镜像的工具win32diskimager， 用户可以
+安装该工具，然后就可以使用该工具进行镜像的烧录了。 
+在 windows 平台下烧录镜像十分地简单， 用户只需要使用烧录工具， 选中要
+烧录的 2021-02-23-ADI-Kuiper.img 的镜像，然后选中要烧录的SD 卡设备之后，就
+可以点击写入进行镜像的烧录了，如图 3-4 所示： 
+ 
+图 3-3 镜像烧录工具 
+
+Firmware 使用说明  
+ 
+ 12 / 24 
+ 
+图 3-4 windows 下镜像烧录 
+等待进行烧录结束之后， 用户还需要将资料当中的boot_file 当中的文件， 拷
+贝到 SD 卡的 BOOT 分区当中。  
+ 
+图 3-5 
+3.4 Ubuntu 下烧录镜像 
+在 ubuntu 环境下想要烧录镜像只需要使用如下格式的命令即可： 
+sudo dd if=2019_R1-2020_02_04.img of=/dev/sdb bs=1M 
+其中 2021-02-23-ADI-Kuiper.img 是你解压之后，openwifi 镜像所处的位置，
+sdb 为在 ubuntu 系统当中 SD 卡所挂载的位置。用户可以根据自己的实际环境确
+定这两个变量。然后使用上面格式的命令就能够实现镜像的烧录了。 
+烧录完成之后， 同样需要把boot_file 文件夹当中的文件拷贝到SD 卡的BOOT
+分区当中。 
+
+Firmware 使用说明  
+ 
+ 13 / 24 
+3.5 启动系统并进行 SDR 2R2T 测试 
+等到固件烧录完成之后，就可以进行启动和测试工作了。首先将烧录好镜像
+的 SD 卡插入 ANTSDR 的 SD 卡插槽当中。与此同时将ANTSDR 的串口和网口连接
+到一台 Linux 电脑上，笔者以 Ubuntu18.04 为例，首先通过串口连接到 ANTSDR
+观察打印信息。 
+在 ubuntu 终端中首先使用 dmesg 命令查看当前串口连接到的位置： 
+dmesg | grep "ch" 
+ 
+图 3-6 
+可以看到 USB 串口连接到了 ttyUSB0 上，然后给上电源，然后就可以使用
+screen 命令通过串口连接到ANTSDR 了。系统启动需要等待一分钟左右。 
+sudo screen /dev/ttyUSB1 115200 
+登录到系统之后，可以使用 ifconfig 命令查看当前系统的网口的 IP 地址。 
+ 
+图 3-7 
+可以看到当前 ANTSDR 的网口的没有分配 IP 地址。用户可以根据自己的使
+用习惯设置网口的 IP 地址，用户可以将ANTSDR 连接到路由器上，这样ANTSDR
+就可以联网了。 
+笔者在这里将 ANTSDR 的以太网端口设置为一个静态的 IP，这样每次上电之
+后，都会得到同样的 IP 地址，这样在上位机 GNU Radio 当中要访问设备就比较
+容易了。首先打开/etc/network/interfaces 文件 
+
+Firmware 使用说明  
+ 
+ 14 / 24 
+vim /etc/network/interfaces 
+然后在该文件当中添加如下设置： 
+auto eth0 
+iface eth0 inet static 
+address 192.168.1.10 
+netmask 255.255.255.0 
+gateway 192.168.1.1 
+添加完成之后，对 ANTSDR 进行重新上电，然后再次执行 ifconfig 命令，可
+以看到当前 eth0 的 IP 地址已经固定为 192.168.1.10。 
+ 
+图 3-8 
+因此在使用 GNU Radio 访问该设备的时候，只需要设置该地址就可以了，这
+里需要用户的 Linux 主机上连接到 ANTSDR 的网口的 IP 地址与 ANTSDR 在同一网
+段。比如笔者的电脑主机的 IP 地址是 192.168.1.100。然后我们就可以使用 GNU 
+Radio 来测试连接了。 
+关于 GNU Radio 当中 FMCOMMS 模块和 PlutoSDR 的驱动的安装，用户可以
+查看《ANTSDR 开发手册-GNU Radio 篇》当中的第一章的内容。 
+在微相科技提供的资料当中与 FMCOMMS 固件在同一文件夹当中有一个用
+于测试的 GRC 流图，用户可以在GNU Radio 中打开该流图，来测试连接情况。 
+
+Firmware 使用说明  
+ 
+ 15 / 24 
+ 
+图 3-9 
+该 GRC 流图的内容如下。使用 FMCOMMS 模块，分别在两个通道上发送和
+接收正弦波信号。 
+ 
+图 3-10 测试的 GRC 流图 
+运行该 GRC 流图可以观察到接收到的信号的频谱和时域波形。 
+
+Firmware 使用说明  
+ 
+ 16 / 24 
+ 
+图 3-11 频谱图 
+ 
+图 3-12 时域波形 
+ 
+  
+
+Firmware 使用说明  
+ 
+ 17 / 24 
+第4章  openwifi 镜像使用 
+4.1 openwifi 简介 
+openwifi 是一个基于 ZYNQ7000+AD936x 的一个开源项目， 该项目在FPGA 上
+实现了一个用于处理 wifi 信号的 IP 核，以满足 wifi 传输时所需要的延时要求。
+该项目同时还实现了 linux 上对 openwifi IP 的驱动的实现，基于这个开源项目，
+用户可以了解 wifi 的底层的工作原理，感兴趣的用户可以在该项目的 github 主
+页上了解更多信息。Github 的仓库地址如下： 
+https://github.com/open-sdr/openwifi 
+ 
+图 4-1 
+4.2 ANTSDR E310v2 openwifi 镜像 
+ANTSDR E310 是由微相科技研发的一款软件无线电 SDR 设备， 该设备能够很
+好的满足 openwifi 运行所需要的环境。微相科技在 ANTSDR E310v2 上成功地移
+植了 openwifi 的镜像，将该镜像烧录到 SD 卡上，然后启动 ANTSDR 后进行简单
+的操作就能够使 ANTSDR E310 成为一个 wifi 的路由器。 
+接下来将会介绍如何使用微相科技移植的openwifi 的镜像。 根据openwifi 说
+明最好在 linux 下进行烧录 img，windows 下可能出现烧录失败的现象。 
+
+Firmware 使用说明  
+ 
+ 18 / 24 
+4.3 Windows 下镜像烧录 
+ 
+图 4-2 镜像压缩包 
+用户在百度网盘中下载资料后，会在 openwifi 目录下，看到一个
+openwifi_antsdr.zip 的压缩包， 解压该压缩包会得到一个镜像文件。 用户只需要将
+该镜像文件烧录到 SD 卡中即可。 
+ 
+图 4-3 
+在提供的资料当中， 有一个用于烧录镜像的工具win32diskimager， 用户可以
+安装该工具，然后就可以使用该工具进行镜像的烧录了。 
+在 windows 平台下烧录镜像十分地简单， 用户只需要使用烧录工具， 选中要
+烧录的 openwifi_antsdr.img 的镜像，然后选中要烧录的 SD 卡设备之后，就可以
+点击写入进行镜像的烧录了，如图 4-5 所示： 
+ 
+图 4-4 镜像烧录工具 
+
+Firmware 使用说明  
+ 
+ 19 / 24 
+ 
+图 4-5 windows 下镜像烧录 
+等待进行烧录结束之后，用户可以将 SD 卡插入到 ANTSDR E310 的 SD 卡槽
+内。 
+4.4 Ubuntu 下烧录镜像 
+在 ubuntu 环境下想要烧录镜像只需要使用如下格式的命令即可： 
+sudo dd if= openwifi_antsdr.img of=/dev/sdb bs=1M 
+其中 openwifi_antsdr.img 是你解压之后，openwifi 镜像所处的位置，sdb 为
+在 ubuntu 系统当中 SD 卡所挂载的位置。用户可以根据自己的实际环境确定这
+两个变量。然后使用上面格式的命令就能够实现镜像的烧录了。 
+4.5 启动系统 
+SD 卡烧录完成之后，将SD 卡插入到ANTSDR 当中，按照如图 1-6 所示连接
+好 ANTSDR。此时连接上电源，系统就会启动，想要观察系统启动的打印信息，
+可以使用终端工具连接到串口， 具体可以参考开箱检测当中的系统启动检测部分。
+第一次烧录完成需要运行一下命令： 
+~/openwifi/setup_once.sh 
+ 
+
+Firmware 使用说明  
+ 
+ 20 / 24 
+ 
+图 4-6 ANTSDR 连接状态 
+在 windows 平台下，可以使用 MobaXterm 连接到串口观察打印信息。 
+ 
+图 4-7 MobaXterm 观察串口打印信息 
+在 ubuntu 平台下，可以使用如下命令连接到串口，观察上电的打印信息。 
+sudo screen /dev/ttyUSB0 115200 
+
+Firmware 使用说明  
+ 
+ 21 / 24 
+其中 ttyUSB0 是在用户的电脑中连接到 ANTSDR E310V2 的串口号。连接的波
+特率是 115200bps。 
+系统启动完毕之后，可以在串口终端中输入如下命令，就能够使 ANTSDR 
+E310V2 成为一个 wifi 路由器了。 
+cd openwifi 
+./wgd.sh 
+./fosdem-11ag.sh 
+等到该命令运行结束之后，可以看到打印信息会出现一个sdr0:AP-ENABLED,
+这说明 ANTSDR 作为 wifi 的 AP 功能已经就绪， 这时候使用ifconfig 命令可以看到
+当前的网络设备当中多出了以一个 sdr0。 
+ 
+图 4-8 openwifi 运行成功 
+这时候用户掏出手机，打开wifi 应该就能够搜索到一个名为 openwif 的设备
+了。 
+
+Firmware 使用说明  
+ 
+ 22 / 24 
+ 
+图 4-9 
+当前该 wifi 还不可以上网，但是连接到该wifi 之后，可以打开openwifi 的内
+置网页，用户可以在连接到openwifi 的状态下，在浏览器中输入192.168.13.1 可
+以打开内置 openwifi 的内置网页。 
+
+Firmware 使用说明  
+ 
+ 23 / 24 
+ 
+图 4- 10 openwifi 内置网页 
+若用户想要通过 ANTSDR 上运行着的openwifi 连接到网络， 需要用户有一台
+Linux 的电脑，使用网线，连接 ANTSDR E310V2 到 Linux 电脑的网口上，然后再
+Linux 系统的终端中输入如下命令： 
+sudo ethX 192.168.10.1 
+sudo sysctl -w net.ipv4.ip_forward=1 
+sudo iptables -t nat -A POSTROUTING -o NICY  -j MASQUERADE 
+sudo ip route add 192.168.13.0/24 via 192.168.10.122 dev ethX 
+其中 NICY 是用户的电脑另外一个可以联网的网络设备，比如wlan0, ethX 是用户
+连接到 ANTSDR 的以太网设备端口。比如笔者根据自己的硬件平台，需要在我的
+ubuntu PC 终端中输入如下命令： 
+sudo eth0 192.168.10.1 
+sudo sysctl -w net.ipv4.ip_forward=1 
+sudo iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE 
+sudo ip route add 192.168.13.0/24 via 192.168.10.122 dev eth0 
+
+Firmware 使用说明  
+ 
+ 24 / 24 
+此时再使用手机连接到 openwifi 就可以通过 openwifi 连接到互联网了。这样
+ANTSDR E310 就变成了一个简易的 wifi 路由器了。 
+4.6 总结 
+在本文档当中记录了如何使用 ANTSDR E310V2 运行 openwifi 的示例工程，
+openwifi 的所有版权归属于原作者，微相科技只提供在 ANTSDR E31 0 上运行
+openwifi 示例工程的简单的说明。 
+ 

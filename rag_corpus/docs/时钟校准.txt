@@ -1,0 +1,79 @@
+Source: 时钟校准.pdf
+
+时钟校准  
+关于 E316 时钟校准说明。
+⽤⼾需要进⼊系统对 iio 设备⽂件进⾏操作，或者在上位机通过 libiio 接口访
+问名字为 ad5660mp 的 iio 设备。这⾥通过进⼊系统来校准时钟。
+⾸先通过串口进⼊系统，设备⽤⼾名 root ，密码 analog 。
+可以通过以下命令查看 iio 设备。iio_attr -d
+ 
+可以看⻅有⼀个 ad5660mp 的 iio 设备。接下来进⼊这个⽂件下。cd 
+/sys/bus/iio/devices/iio:device0/
+ant login: root
+Password: 
+Welcome to:
+    ___    _   _____________ ____  ____ 
+   /   |  / | / /_  __/ ___// __ \/ __ \
+  / /| | /  |/ / / /  \__ \/ / / / /_/ /
+ / ___ |/ /|  / / /  ___/ / /_/ / _, _/ 
+/_/  |_/_/ |_/ /_/  /____/_____/_/ |_|  
+                                       
+v0.38-dirty
+https://github.com/MicroPhase/antsdr-fw
+# 
+# iio_attr -d
+IIO context has 5 devices:
+    iio:device0, ad5660mp: found 0 device attributes
+    iio:device1, ad9361-phy: found 18 device attributes
+    iio:device2, xadc: found 1 device attributes
+    iio:device3, cf-ad9361-dds-core-lpc: found 2 device 
+attributes
+    iio:device4, cf-ad9361-lpc: found 2 device attributes
+ 
+可以看⻅以下属性，接下来介绍以下属性的功能。
+默认状态为⼿动设置，可以通过 cat 看⼀下命令。默认为⼿动模式并且 dac
+的值为 23000 。
+ 
+⾃动设置  
+10M ⾃动锁定配置，输⼊以下命令配置 dac 为⾃动状态  10M 锁定，这样的
+⽅式写的时候⼀条条执⾏，回⻋后按 Ctrl+C 退出，可以通过 cat 命令查看是
+否设置成功。
+# cd /sys/bus/iio/devices/iio:device0/
+# ls
+in_voltage_dac_locked      name
+in_voltage_dac_mode        of_node
+in_voltage_dac_read_value  power
+in_voltage_dac_ref_sel     subsystem
+in_voltage_dac_value       uevent
+in_voltage_raw
+# 
+*   in_voltage_dac_mode         0 ⾃动设置   1 ⼿动设置  默认为 1
+*   in_voltage_dac_value        写  dac 的值
+*   in_voltage_dac_read_value   mode 1 ⽤⼾设置的 dac 值  mode 
+0 外部参考校准的 dac 值  （ 23000 ）
+*   in_voltage_dac_ref_sel      0:10M 1:PPS 2:GPS
+*   in_voltage_dac_locked       PLL 锁定状态
+# cat in_voltage_dac_mode 
+1
+# cat in_voltage_dac_read_value 
+23000
+echo 0 > in_voltage_dac_mode
+echo 0 > in_voltage_dac_ref_sel
+PPS ⾃动锁定配置
+gps ⾃动锁定配置
+锁定后可以通过 cat in_voltage_dac_locked 查看。
+⼿动设置  
+⼿动设置主要设置 mode 和写⼊的值。
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+echo 0 > in_voltage_dac_mode
+echo 1 > in_voltage_dac_ref_sel
+echo 0 > in_voltage_dac_mode
+echo 2 > in_voltage_dac_ref_sel
+echo 1 > in_voltage_dac_mode
+echo 23000 > in_voltage_dac_value

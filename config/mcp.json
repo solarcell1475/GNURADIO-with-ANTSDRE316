@@ -1,5 +1,15 @@
 {
   "mcpServers": {
+    "gpr-fpga-tools": {
+      "command": "python3",
+      "args": [
+        "/home/solarstatiion/Desktop/ANTSDRE316/GNURADIO-with-ANTSDRE316/mcp/gpr_server.py"
+      ],
+      "description": "FPGA/GPR closed-loop development tools (Vivado, ANTSDR, RAG)",
+      "env": {
+        "PYTHONPATH": "/home/solarstatiion/Desktop/ANTSDRE316/GNURADIO-with-ANTSDRE316"
+      }
+    },
     "gr-mcp": {
       "command": "uv",
       "args": [
@@ -20,6 +30,11 @@
   },
   "globalShortcut": "Cmd+Shift+.",
   "permissions": {
+    "gpr-fpga-tools": {
+      "filesystem": ["read", "write"],
+      "network": ["localhost"],
+      "execute": true
+    },
     "gr-mcp": {
       "filesystem": ["read", "write"],
       "network": ["localhost"]

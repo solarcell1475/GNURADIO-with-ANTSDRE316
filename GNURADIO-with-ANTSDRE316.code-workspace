@@ -1,0 +1,28 @@
+{
+  "folders": [
+    {
+      "name": "GPR (SFCW 450MHz)",
+      "path": "."
+    },
+    {
+      "name": "SDR / E316 tools",
+      "path": "../../../Documents/SDR"
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${env:HOME}/fpga_ai_env/bin/python3",
+    "python.terminal.activateEnvironment": true,
+    "files.exclude": {
+      "**/.git": true,
+      "**/__pycache__": true,
+      "**/.DS_Store": true
+    },
+    "terminal.integrated.cwd": "${workspaceFolder:GPR (SFCW 450MHz)}"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.vscode-pylance"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "top_module": "counter_top",
+  "source_files": [
+    "vivado/example_top.v"
+  ],
+  "constraint_file": "vivado/example.xdc",
+  "clock_period_ns": 10.0,
+  "description": "Simple counter example for testing closed-loop flow"
+}
+
+
+
+
+

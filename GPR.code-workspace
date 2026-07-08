@@ -1,0 +1,16 @@
+{
+  "folders": [
+    {
+      "name": "GPR",
+      "path": "."
+    },
+    {
+      "name": "SDR",
+      "path": "../SDR"
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${env:HOME}/fpga_ai_env/bin/python3",
+    "terminal.integrated.cwd": "${workspaceFolder:GPR}"
+  }
+}

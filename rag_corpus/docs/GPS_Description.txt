@@ -1,0 +1,4 @@
+Source: GPS说明.txt
+
+我们程序里面是通过串口与GPS模块进行连接的
+GPS模块通过串口输出NMEA格式的信息，设备里面有gpsmon 程序可以解析NMEA的信息，可以获取GPS的位置，时间等
