@@ -91,7 +91,7 @@ find /opt /tools ~ -name "vivado" -type f 2>/dev/null | grep bin/vivado
 **In a new terminal** (keep it running):
 ```bash
 source ~/fpga_ai_env/bin/activate
-cd /home/solarstatiion/Desktop/ANTSDRE316/GNURADIO-with-ANTSDRE316
+cd ~/Documents/GPR   # or: cd "$(git rev-parse --show-toplevel)"
 ./start_vllm.sh
 ```
 

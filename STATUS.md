@@ -145,7 +145,7 @@ nano config/fpga_ai_config.yaml
 ```bash
 # In a NEW terminal (keep running)
 source ~/fpga_ai_env/bin/activate
-cd /home/solarstatiion/Desktop/ANTSDRE316/GNURADIO-with-ANTSDRE316
+cd ~/Documents/GPR   # or: cd "$(git rev-parse --show-toplevel)"
 ./start_vllm.sh
 
 # First run downloads ~4.5GB model

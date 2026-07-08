@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "${env:HOME}/fpga_ai_env/bin/python3",
+  "python.terminal.activateEnvironment": true,
+  "files.associations": {
+    "*.grc": "xml"
+  }
+}

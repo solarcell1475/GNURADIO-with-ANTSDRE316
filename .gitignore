@@ -1,15 +1,18 @@
-# Generated RAG index (rebuild with tools/rag_indexer.py)
-rag_index/
-
-# Local IDE settings
-.vscode/
-
 # Python
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+venv/
 fpga_ai_env/
 
-# OS
+# Generated RAG index (rebuild with tools/rag_indexer.py)
+rag_index/
+
+# OS / editor
 .DS_Store
+*.swp
+*.swo
+
+# Logs and local data
+logs/*.log

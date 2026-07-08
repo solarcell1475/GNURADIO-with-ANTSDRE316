@@ -14,7 +14,7 @@ This platform provides an automated FPGA development environment with:
 ## Step 1: Run Setup Script
 
 ```bash
-cd /home/solarstatiion/Desktop/ANTSDRE316/GNURADIO-with-ANTSDRE316
+cd ~/Documents/GPR   # or: cd "$(git rev-parse --show-toplevel)"
 ./setup_fpga_ai.sh
 ```
 

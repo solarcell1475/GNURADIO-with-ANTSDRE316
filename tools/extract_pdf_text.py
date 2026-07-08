@@ -20,8 +20,11 @@ def extract_text_from_pdf(pdf_path):
         return ""
 
 def main():
-    manual_dir = Path("/home/solarstatiion/Desktop/ANTSDRE316/开发手册/")
-    output_dir = Path("/home/solarstatiion/Desktop/ANTSDRE316/GNURADIO-with-ANTSDRE316/rag_corpus/docs/")
+    project_root = Path(__file__).resolve().parent.parent
+    manual_dir = Path(
+        os.environ.get("ANTSDR_MANUAL_DIR", project_root.parent / "开发手册")
+    )
+    output_dir = project_root / "rag_corpus" / "docs"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     for pdf_file in manual_dir.glob("**/*.pdf"):
